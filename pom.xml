@@ -54,10 +54,11 @@
           <version>4.11</version>
           <scope>test</scope>
       </dependency>
+      <!-- Apache HttpClient 4.x - Secure replacement for commons-httpclient -->
       <dependency>
-          <groupId>commons-httpclient</groupId>
-          <artifactId>commons-httpclient</artifactId>
-          <version>3.1</version>
+          <groupId>org.apache.httpcomponents</groupId>
+          <artifactId>httpclient</artifactId>
+          <version>4.5.14</version>
       </dependency>
       <dependency>
           <groupId>org.codehaus.jackson</groupId>
@@ -68,6 +69,13 @@
           <groupId>org.gitlab</groupId>
           <artifactId>java-gitlab-api</artifactId>
           <version>1.1.1</version>
+          <exclusions>
+              <!-- Exclude vulnerable commons-httpclient -->
+              <exclusion>
+                  <groupId>commons-httpclient</groupId>
+                  <artifactId>commons-httpclient</artifactId>
+              </exclusion>
+          </exclusions>
       </dependency>
   </dependencies>
 
